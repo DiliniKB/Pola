@@ -17,3 +17,4 @@ pnpm dev        # http://localhost:3000
 | `pnpm build` | Production build |
 | `pnpm lint` | ESLint |
 | `pnpm typecheck` | Generate route types, then `tsc --noEmit` |
+| `pnpm test` | Unit tests (Vitest) |
