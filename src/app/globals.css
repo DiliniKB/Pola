@@ -1,26 +1,55 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Pola design tokens, from the "Style basics" screen of the Pola shop design.
+ * Tailwind 4 reads tokens from @theme (there is no tailwind.config.ts).
+ * Each --color-* gives bg-*, text-*, border-* utilities, e.g. bg-green, text-muted.
+ */
+@theme {
+  /* Brand */
+  --color-green: #1f6f4a;
+  --color-green-dark: #17583a;
+  --color-green-light: #e7f1ea;
+  --color-saffron: #f2a93b;
+  --color-saffron-light: #f8ddae;
+  --color-saffron-ink: #7a4600;
+
+  /* Neutrals */
+  --color-ink: #1b1f1d;
+  --color-muted: #5f6662;
+  --color-placeholder: #7a817d;
+  --color-border: #e6e8e4;
+  --color-border-strong: #d9dcd6;
+  --color-surface: #f5f6f3;
+  --color-disabled: #eef0ec;
+  --color-disabled-ink: #8a908c;
+
+  /* Type: one font, Inter (loaded with next/font in layout.tsx) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --text-page-title: 32px;
+  --text-page-title--line-height: 1.2;
+  --text-section-title: 22px;
+  --text-section-title--line-height: 1.3;
+  --text-body: 15px;
+  --text-body--line-height: 1.45;
+  --text-small: 13px;
+  --text-small--line-height: 1.4;
+  --text-tag: 12px;
+  --text-tag--line-height: 1.3;
+
+  /* Every button and tap area is at least 44 px: h-tap, min-h-tap, w-tap */
+  --spacing-tap: 44px;
+
+  /* Corners: buttons and images 10 px, cards 14 px */
+  --radius-control: 10px;
+  --radius-card: 14px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    @apply bg-white font-sans text-body text-ink;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  ::placeholder {
+    @apply text-placeholder;
+  }
 }
